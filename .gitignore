@@ -1,0 +1,21 @@
+# Binaries
+voiceuniversal
+dist/
+*.exe
+*.zip
+*.tar.gz
+
+# Models (download at runtime)
+models/
+
+# Config (local only)
+.voiceuniversal/config.yaml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp

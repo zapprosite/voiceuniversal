@@ -1,0 +1,39 @@
+# VoiceUniversal — Default Configuration
+# Copy to ~/.voiceuniversal/config.yaml or run `voiceuniversal config`
+
+# ─── STT (Speech to Text) ──────────────────────────────────────────────────────
+stt:
+  # Engine: faster-whisper | whisper.cpp | wav2vec2 | deepgram
+  engine: faster-whisper
+  model: distil-whisper-large-v3-ptbr
+  language: pt-BR
+  gpu: auto  # auto | cuda | metal | cpu
+
+# ─── LLM (Language Model) ──────────────────────────────────────────────────────
+llm:
+  # Engine: ollama | openai | groq | glockfest
+  engine: ollama
+  model: llama3-portuguese-tomcat-8b
+  endpoint: http://localhost:11434
+  temperature: 0.3
+  # api_key: ""  # For cloud APIs (groq, openai, glockfest)
+
+# ─── TTS (Text to Speech) ──────────────────────────────────────────────────────
+tts:
+  # Engine: kokoro | elevenlabs | glockfest | piper
+  engine: kokoro
+  voice: pf_dora  # pf_dora (female PT-BR), pm_santa (male PT-BR)
+  endpoint: http://localhost:8880
+  # api_key: ""  # For cloud TTS (elevenlabs, glockfest)
+
+# ─── Audio ─────────────────────────────────────────────────────────────────────
+audio:
+  input: default
+  output: default
+  sample_rate: 16000
+
+# ─── Hotkeys ───────────────────────────────────────────────────────────────────
+hotkeys:
+  voice: F12
+  speak: Ctrl+Shift+C
+  interrupt: Ctrl+Shift+X

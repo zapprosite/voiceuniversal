@@ -1,0 +1,91 @@
+project_name: voiceuniversal
+
+version: 0.1.0
+
+formats:
+  - tar.gz
+  - zip
+
+targets:
+  - id: linux-64
+    goos: linux
+    goarch: amd64
+    binary: voiceuniversal
+  - id: linux-arm64
+    goos: linux
+    goarch: arm64
+    binary: voiceuniversal
+  - id: macos-intel
+    goos: darwin
+    goarch: amd64
+    binary: voiceuniversal
+  - id: macos-apple
+    goos: darwin
+    goarch: arm64
+    binary: voiceuniversal
+  - id: windows-64
+    goos: windows
+    goarch: amd64
+    binary: voiceuniversal.exe
+    ids:
+      - main
+
+archives:
+  - id: default
+    format_overrides:
+      - goos: windows
+        format: zip
+
+brews:
+  - repository:
+      owner: voiceuniversal
+      name: homebrew-voiceuniversal
+    folder: Formula
+    name: voiceuniversal
+    homepage: https://voiceuniversal.app
+    description: "Voice STT + LLM + TTS universal CLI — speaks, transcribes, humanizes"
+    license: MIT
+    test: |
+      system "#{bin}/voiceuniversal --version"
+    install: |
+      bin.install "voiceuniversal"
+    post_install: |
+      (etc/"voiceuniversal").mkpath
+      (etc/"voiceuniversal/config.yaml").write <<~YAML
+        stt:
+          engine: faster-whisper
+          model: distil-whisper-large-v3-ptbr
+          language: pt-BR
+          gpu: auto
+        llm:
+          engine: ollama
+          model: llama3-portuguese-tomcat-8b
+          endpoint: http://localhost:11434
+          temperature: 0.3
+        tts:
+          engine: kokoro
+          voice: pf_dora
+          endpoint: http://localhost:8880
+      YAML
+
+checksum:
+  name_template: checksums.txt
+
+snapshot:
+  name_template: "{{ .Tag }}-next"
+
+changelog:
+  sort: asc
+  filters:
+    exclude:
+      - "^docs:"
+      - "^test:"
+      - "^chore:"
+
+release:
+  github:
+    owner: voiceuniversal
+    name: voiceuniversal
+  name_template: "{{ .Tag }}"
+  draft: true
+  prerelease: auto
